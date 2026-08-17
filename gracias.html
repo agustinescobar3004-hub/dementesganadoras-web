@@ -19,7 +19,9 @@ src="https://www.facebook.com/tr?id=2258919628274525&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <script>
-  fbq('track', 'Purchase', {value: 65499, currency: 'ARS'});
+  var params = new URLSearchParams(window.location.search);
+  var paymentId = params.get('payment_id') || params.get('collection_id');
+  fbq('track', 'Purchase', { value: 65499, currency: 'ARS' }, paymentId ? { eventID: paymentId } : undefined);
 </script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
