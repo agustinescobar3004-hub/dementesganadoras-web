@@ -223,7 +223,10 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   #btn-adquirir[aria-expanded="true"] .btn-buy-caret{transform:rotate(180deg);}
   .btn-buy-note{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:0.01em;}
 
-  /* ── Panel de métodos de pago: colapsado hasta tocar "Adquirí ahora" ── */
+  /* ── Panel de métodos de pago: SIN USO actualmente — el HTML que lo
+     instancia (#payment-options, más abajo cerca de "Adquirí ahora") está
+     comentado, así que estas reglas no aplican a nada. Se dejan para que,
+     si se reactiva ese HTML, el panel recupere su estilo tal cual estaba. ── */
   .payment-options{
     width:100%;
     max-width:380px;
@@ -853,11 +856,17 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
         <span class="price-value">$65.499</span>
         <span class="price-badge">20% OFF — Precio de lanzamiento</span>
       </div>
-      <a href="#" class="btn-buy" id="btn-adquirir" role="button" aria-expanded="false" aria-controls="payment-options">
-        Adquirí ahora <span class="btn-buy-caret" aria-hidden="true">▾</span>
+      <a href="#" class="btn-buy" id="btn-adquirir" role="button">
+        <span id="btn-adquirir-label">Adquirí ahora</span>
       </a>
       <span class="btn-buy-note" style="margin-top:10px;">Incluye manual de uso</span>
+      <span class="btn-buy-note" id="btn-adquirir-error" style="color:#ff4d6a;display:none;margin-top:6px;"></span>
 
+      <!-- Panel de métodos de pago: comentado a propósito. "Adquirí ahora"
+           ahora dispara directo la lógica de MercadoPago (ver JS más abajo)
+           en vez de desplegar este panel — se deja acá completo, USDT
+           incluido, por si en el futuro se vuelve a necesitar elegir método
+           de pago (ej. al sumar USDT).
       <div class="payment-options" id="payment-options">
         <div class="payment-options-card">
           <span class="payment-options-label">Elegí tu método de pago</span>
@@ -865,7 +874,6 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
             <a href="#" class="btn-pay" id="btn-mercadopago">
               <span id="btn-mercadopago-label">💳 Pagar con MercadoPago</span>
             </a>
-            <!-- USDT: estructura lista para habilitar, oculta hasta que esté disponible -->
             <div class="payment-soon" aria-disabled="true" title="Disponible pronto" hidden>
               <span class="payment-soon-icon">₿</span>
               <span class="payment-soon-label">Pagar con USDT</span>
@@ -876,6 +884,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
           <span class="btn-buy-note" id="btn-mercadopago-error" style="color:#ff4d6a;display:none;"></span>
         </div>
       </div>
+      -->
     </div>
   </section>
 
@@ -1139,33 +1148,25 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     }
   }
 
-  // ── "Adquirí ahora": despliega el panel con los métodos de pago ──
+  // ── "Adquirí ahora": va directo al checkout de MercadoPago, sin panel
+  // intermedio de selección de método de pago (ver comentario HTML arriba
+  // de #payment-options — es la misma lógica que antes vivía en el botón
+  // "Pagar con MercadoPago" de ese panel, movida acá 1:1). ──────────────
   var btnAdquirir = document.getElementById('btn-adquirir');
-  var paymentOptions = document.getElementById('payment-options');
-  if (btnAdquirir && paymentOptions) {
-    btnAdquirir.addEventListener('click', function(e){
-      e.preventDefault();
-      var abierto = paymentOptions.classList.toggle('open');
-      btnAdquirir.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    });
-  }
-
-  // ── Botón de pago con MercadoPago ───────────────────────────
-  var btnMP = document.getElementById('btn-mercadopago');
-  var btnMPLabel = document.getElementById('btn-mercadopago-label');
-  var btnMPError = document.getElementById('btn-mercadopago-error');
+  var btnAdquirirLabel = document.getElementById('btn-adquirir-label');
+  var btnAdquirirError = document.getElementById('btn-adquirir-error');
   var MP_API_URL = 'https://escalapp.dementesganadoras.com/api/mercadopago';
 
-  if (btnMP) {
-    btnMP.addEventListener('click', function(e){
+  if (btnAdquirir) {
+    btnAdquirir.addEventListener('click', function(e){
       e.preventDefault();
-      if (btnMP.getAttribute('aria-disabled') === 'true') return;
+      if (btnAdquirir.getAttribute('aria-disabled') === 'true') return;
 
-      btnMPError.style.display = 'none';
-      btnMP.setAttribute('aria-disabled', 'true');
-      btnMP.style.opacity = '0.7';
-      btnMP.style.pointerEvents = 'none';
-      btnMPLabel.textContent = 'Cargando...';
+      btnAdquirirError.style.display = 'none';
+      btnAdquirir.setAttribute('aria-disabled', 'true');
+      btnAdquirir.style.opacity = '0.7';
+      btnAdquirir.style.pointerEvents = 'none';
+      btnAdquirirLabel.textContent = 'Cargando...';
 
       fetch(MP_API_URL, {
         method: 'POST',
@@ -1180,12 +1181,12 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
           window.location.href = result.data.init_point;
         })
         .catch(function(err){
-          btnMPError.textContent = '⚠️ ' + (err.message || 'Hubo un problema iniciando el pago. Probá de nuevo en un momento.');
-          btnMPError.style.display = 'inline-block';
-          btnMP.removeAttribute('aria-disabled');
-          btnMP.style.opacity = '';
-          btnMP.style.pointerEvents = '';
-          btnMPLabel.textContent = '💳 Pagar con MercadoPago';
+          btnAdquirirError.textContent = '⚠️ ' + (err.message || 'Hubo un problema iniciando el pago. Probá de nuevo en un momento.');
+          btnAdquirirError.style.display = 'inline-block';
+          btnAdquirir.removeAttribute('aria-disabled');
+          btnAdquirir.style.opacity = '';
+          btnAdquirir.style.pointerEvents = '';
+          btnAdquirirLabel.textContent = 'Adquirí ahora';
         });
     });
   }
