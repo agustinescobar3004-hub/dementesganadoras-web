@@ -177,6 +177,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     margin-bottom:18px;
     padding:0 10px;
     text-align:center;
+    transform:translateX(-24px);
   }
   h1.hero-title span{display:block;white-space:nowrap;}
   h1.hero-title .c-white{color:#fff;font-weight:800;}
@@ -290,14 +291,17 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   #problema .head{text-align:center;max-width:640px;margin:0 auto 44px;}
   #problema h2{font-size:clamp(1.8rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-0.02em;}
   #problema .cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
     gap:20px;
     margin-top:8px;
   }
   .flip-card{
     position:relative;
     perspective:1000px;
+    flex:1 1 320px;
+    max-width:360px;
   }
   .flip-card-inner{
     position:relative;
