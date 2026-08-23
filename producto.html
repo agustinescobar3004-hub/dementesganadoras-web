@@ -182,8 +182,8 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     line-height:1.22 !important;
     text-transform:uppercase;
     letter-spacing:-0.01em;
-    color:#fff;
-    margin-bottom:30px !important;
+    color:#fff !important;
+    margin:0 auto 30px !important;
     padding-bottom:16px;
   }
   /* Línea decorativa debajo del título — no es el underline nativo del
@@ -210,8 +210,8 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   .story-pain{color:var(--red-vivid);}
   .story-solution{color:var(--accent);font-weight:800;}
   .story-word-green{color:var(--green);font-weight:800;}
-  .story-hero p.story-solution{color:var(--accent);}
-  .story-hero p.story-word-green{color:var(--green);}
+  .story-hero p.story-solution{color:var(--accent);font-weight:800;}
+  .story-hero p.story-word-green{color:var(--green);font-weight:800;}
   /* Línea decorativa blanca — mismo estilo que el título y "Adquirí hoy",
      acá en blanco liso porque el texto de este renglón queda neutro.
      display:inline-block para que el ancho del ::after (100%) coincida
@@ -237,7 +237,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   .story-emphasis{
     font-size:clamp(1rem, 2.4vw, 1.15rem) !important;
     font-weight:700 !important;
-    color:#fff;
+    color:#fff !important;
   }
   .btn-buy-wrap{margin-top:26px;display:flex;flex-direction:column;align-items:center;}
 
@@ -368,8 +368,6 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     40%{left:130%;}
     100%{left:130%;}
   }
-  .btn-buy-caret{display:inline-block;font-size:15px;transition:transform .3s cubic-bezier(.22,1,.36,1);}
-  #btn-adquirir[aria-expanded="true"] .btn-buy-caret{transform:rotate(180deg);}
 
   /* ── Panel de métodos de pago: SIN USO actualmente — el HTML que lo
      instancia (#payment-options, más abajo cerca de "Adquirí ahora") está
@@ -970,6 +968,15 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
 </head>
 <body>
 
+  <!-- Ícono de WhatsApp definido una sola vez y reutilizado con <use>
+       (navbar "Contacto" + botón "Consultanos por WhatsApp" del hero)
+       para no duplicar el path completo del glifo en dos lugares. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="wa-icon" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.012 21.784h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.211c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.51 3.488A11.815 11.815 0 0 0 12.011 0C5.495 0 .188 5.309.185 11.836c0 2.086.545 4.122 1.58 5.92L.057 24l6.304-1.654a11.86 11.86 0 0 0 5.647 1.438h.005c6.517 0 11.824-5.309 11.827-11.837a11.774 11.774 0 0 0-3.33-8.459"/>
+    </symbol>
+  </svg>
+
   <nav id="navbar">
     <div class="wrap">
       <a href="index.html#hero" class="brand">
@@ -977,7 +984,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
         <span>DeMentesGanadoras</span>
       </a>
       <a href="https://wa.me/5491131953545" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.012 21.784h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.211c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.51 3.488A11.815 11.815 0 0 0 12.011 0C5.495 0 .188 5.309.185 11.836c0 2.086.545 4.122 1.58 5.92L.057 24l6.304-1.654a11.86 11.86 0 0 0 5.647 1.438h.005c6.517 0 11.824-5.309 11.827-11.837a11.774 11.774 0 0 0-3.33-8.459"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><use href="#wa-icon"/></svg>
         <span>Contacto</span>
       </a>
     </div>
@@ -985,7 +992,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
 
   <section id="producto-hero">
     <div class="story-hero reveal in-view">
-      <p class="story-hook">Llevé mi negocio de compra y venta<br>a facturar +$50.000 USD mensuales</p>
+      <h1 class="story-hook">Llevé mi negocio de compra y venta<br>a facturar +$50.000 USD mensuales</h1>
       <p class="story-lead">Antes tenía todo dando vueltas:<br><span class="story-pain">notas sueltas, chats con clientes, calculadora</span>.</p>
       <p class="story-tight">Me llevó a armar <span class="story-solution">el sistema que me ayudó a cambiarlo todo</span>.</p>
       <p class="story-underline-white">Hoy acomodo todos mis números en 10 minutos.</p>
@@ -1008,7 +1015,7 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
 
       <a href="https://wa.me/5491131953545" class="btn-whatsapp" target="_blank" rel="noopener" id="btn-whatsapp">
         <span class="btn-whatsapp-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.012 21.784h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.211c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.51 3.488A11.815 11.815 0 0 0 12.011 0C5.495 0 .188 5.309.185 11.836c0 2.086.545 4.122 1.58 5.92L.057 24l6.304-1.654a11.86 11.86 0 0 0 5.647 1.438h.005c6.517 0 11.824-5.309 11.827-11.837a11.774 11.774 0 0 0-3.33-8.459"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>
         </span>
         <span>Consultanos por WhatsApp</span>
       </a>
