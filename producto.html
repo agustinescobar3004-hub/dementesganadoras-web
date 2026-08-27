@@ -142,107 +142,137 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   .reveal-delay-2{transition-delay:.2s;}
   .reveal-delay-3{transition-delay:.3s;}
 
-  .section-pad{padding:64px 24px;}
-  @media (max-width:640px){.section-pad{padding:44px 20px;}}
+  .section-pad{padding:56px 24px;}
+  @media (max-width:640px){.section-pad{padding:40px 20px;}}
 
-  /* ── Header del producto ────────────────────────────────── */
+  .head{text-align:center;max-width:560px;margin:0 auto 28px;}
+  .head h2{font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:800;letter-spacing:-0.02em;}
+  .head p{color:var(--muted);font-size:0.92rem;font-weight:500;line-height:1.5;margin-top:8px;}
+
+  /* ── Hero ───────────────────────────────────────────────── */
   #producto-hero{
-    padding:140px 24px 48px;
+    display:flex;
+    flex-direction:column;
+    min-height:100svh;
+    padding:92px 24px 24px;
     text-align:center;
     background:
-      radial-gradient(ellipse 80% 60% at 50% -10%, rgb(0 229 255 / 0.14), transparent 60%),
-      radial-gradient(ellipse 60% 50% at 85% 90%, rgb(0 201 122 / 0.1), transparent 60%),
+      radial-gradient(ellipse 80% 70% at 50% -10%, rgb(0 229 255 / 0.14), transparent 75%),
       var(--bg);
   }
-  @media (max-width:640px){#producto-hero{padding:120px 20px 40px;}}
-
-  /* ── Historia personal (nuevo hook, reemplaza al h1 genérico) ──
-     Tipografía compacta a propósito: renglones cortos, interlineado
-     ajustado y poco margen entre párrafos, para que todo el bloque
-     se lea rápido y no empuje el botón de compra fuera de la vista. */
-  .story-hero{
-    max-width:600px;
-    margin:0 auto;
-    text-align:center;
+  @media (max-width:640px){#producto-hero{padding:80px 20px 20px;}}
+  .hero-title{
+    font-size:clamp(1.35rem, 5.2vw, 2.05rem);
+    font-weight:800;
+    line-height:1.2;
+    letter-spacing:-0.02em;
+    max-width:560px;
+    margin:0 auto 12px;
   }
-  .story-hero p{
-    font-size:clamp(0.88rem, 2.1vw, 1rem);
-    font-weight:600;
-    line-height:1.45;
+  .hero-sub{
+    font-size:clamp(0.94rem, 2.6vw, 1.1rem);
     color:var(--text);
-    margin:0 auto 24px;
-    letter-spacing:-0.003em;
-    text-transform:uppercase;
+    font-weight:600;
+    max-width:480px;
+    margin:0 auto 20px;
+    line-height:1.4;
   }
-  .story-hero p:last-child{margin-bottom:0;}
-  .story-hook{
-    position:relative;
-    font-size:clamp(0.85rem, 3.9vw, 1.7rem) !important;
-    font-weight:800 !important;
-    line-height:1.22 !important;
-    text-transform:uppercase;
-    letter-spacing:-0.01em;
-    color:#fff !important;
-    margin:0 auto 30px !important;
-    padding-bottom:16px;
-  }
-  /* Línea decorativa debajo del título — no es el underline nativo del
-     navegador, es un acento con degradé cyan → verde. */
-  .story-hook::after{
-    content:"";
-    position:absolute;
-    left:50%;
-    bottom:0;
-    transform:translateX(-50%);
-    width:84px;
-    height:3px;
-    border-radius:2px;
-    background:linear-gradient(90deg, var(--accent), var(--green));
-    box-shadow:0 0 12px rgb(0 229 255 / 0.4);
-  }
-  .story-lead{
-    font-weight:700 !important;
-    line-height:1.35 !important;
-    text-transform:uppercase;
-    letter-spacing:-0.008em;
-    margin-bottom:28px !important;
-  }
-  .story-pain{color:var(--red-vivid);}
-  .story-solution{color:var(--accent);font-weight:800;}
-  .story-word-green{color:var(--green);font-weight:800;}
-  .story-hero p.story-solution{color:var(--accent);font-weight:800;}
-  .story-hero p.story-word-green{color:var(--green);font-weight:800;}
-  /* Línea decorativa blanca — mismo estilo que el título y "Adquirí hoy",
-     acá en blanco liso porque el texto de este renglón queda neutro.
-     display:inline-block para que el ancho del ::after (100%) coincida
-     con el ancho real del texto, no con todo el contenedor. */
-  .story-underline-white{
-    display:inline-block;
-    position:relative;
-    padding-bottom:5px;
-  }
-  .story-underline-white::after{
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    height:3px;
-    border-radius:2px;
-    background:#fff;
-  }
-  .story-tight{
-    font-size:clamp(0.72rem, 1.85vw, 0.9rem) !important;
-  }
-  .story-emphasis{
-    font-size:clamp(1rem, 2.4vw, 1.15rem) !important;
-    font-weight:700 !important;
-    color:#fff !important;
-  }
-  .btn-buy-wrap{margin-top:26px;display:flex;flex-direction:column;align-items:center;}
+  .hero-sub-accent{color:var(--green);font-weight:800;}
+  .hero-sub-ai{font-size:0.82em;color:var(--accent);font-weight:700;}
+  .text-green-accent{color:var(--green);}
+  .btn-buy-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 
-  /* ── Textos chicos debajo del botón de compra: badges con borde sutil,
-     para que no se pierdan como texto plano. ── */
+  /* ── Precio — comparativo, tachado y final en la misma línea.
+     Reusado en el hero y en la sección de precio final. ── */
+  .hero-price{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:18px;
+  }
+  .price-old{
+    font-size:clamp(1.15rem, 3.4vw, 1.7rem);
+    font-weight:800;
+    color:#ff4d6a;
+    text-decoration:line-through;
+    text-decoration-thickness:2px;
+  }
+  .price-value{
+    font-size:clamp(2.3rem, 9vw, 3.4rem);
+    font-weight:900;
+    letter-spacing:-0.02em;
+    color:#00e676;
+    text-shadow:
+      0 0 6px rgb(0 230 118 / 0.55),
+      0 0 16px rgb(0 230 118 / 0.3),
+      0 0 32px rgb(0 230 118 / 0.18);
+  }
+
+  /* ── Botón de compra: el elemento más magnético de la página,
+     reusado en el hero, en la solución y en el precio final. ── */
+  .btn-buy{
+    position:relative;
+    overflow:hidden;
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:clamp(15px,3.6vw,20px) clamp(28px,7vw,44px);
+    border-radius:999px;
+    background:linear-gradient(135deg, #00e676 0%, #00b050 55%, #009457 100%);
+    color:#fff;
+    font-size:clamp(16px,4vw,19px);
+    font-weight:900;
+    letter-spacing:-0.01em;
+    border:none;
+    cursor:pointer;
+    animation:btn-buy-pulse 2.8s ease-in-out infinite;
+    transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
+  }
+  .btn-buy:hover{transform:translateY(-4px) scale(1.035);}
+  .btn-buy-underline{
+    display:block;
+    width:52px;
+    height:3px;
+    border-radius:2px;
+    background:linear-gradient(90deg, var(--accent), #fff);
+  }
+  .btn-buy::after{
+    content:"";
+    position:absolute;
+    top:0; left:-60%;
+    width:35%; height:100%;
+    background:linear-gradient(115deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform:skewX(-20deg);
+    animation:btn-buy-shine 3.4s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes btn-buy-pulse{
+    0%,100%{
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.2),
+        0 10px 26px rgb(0 176 80 / 0.3),
+        0 0 14px rgb(0 229 255 / 0.08);
+    }
+    50%{
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.2),
+        0 14px 34px rgb(0 176 80 / 0.42),
+        0 0 30px rgb(0 229 255 / 0.18);
+    }
+  }
+  @keyframes btn-buy-shine{
+    0%{left:-60%;}
+    40%{left:130%;}
+    100%{left:130%;}
+  }
+  .section-cta{display:flex;flex-direction:column;align-items:center;margin-top:32px;}
+
+  /* ── Textos chicos debajo del botón de compra: badge con borde sutil. ── */
   .btn-buy-note{
     display:inline-flex;
     align-items:center;
@@ -256,14 +286,27 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     letter-spacing:0.01em;
   }
 
-  /* ── Botón de WhatsApp: fino, con el mismo gradiente cyan → verde que
-     "Quiero empezar" (.btn-primary), e ícono chico dentro. ── */
+  /* ── Link chico de WhatsApp en el hero (versión liviana) ── */
+  .hero-wa-link{
+    display:inline-block;
+    margin-top:14px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:rgb(255 255 255 / 0.25);
+  }
+  .hero-wa-link:hover{color:var(--accent);}
+
+  /* ── Botón de WhatsApp grande — reforzado en el FAQ ("¿Tengo
+     soporte?"), mismo gradiente cyan → verde que .btn-primary. ── */
   .btn-whatsapp{
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:9px;
-    margin-top:22px;
+    margin-top:12px;
     padding:clamp(9px,2.2vw,12px) clamp(22px,6vw,42px);
     border-radius:999px;
     background:linear-gradient(135deg, var(--accent) 0%, var(--green) 100%);
@@ -286,201 +329,73 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   }
   .btn-whatsapp-icon svg{width:11px;height:11px;color:#25D366;}
 
-  /* ── Indicador de scroll: invita a seguir bajando ── */
-  .scroll-hint{
+  /* ── El problema: sin emoji — el rojo en el borde izquierdo alcanza
+     para transmitir "esto es un problema", tarjetas más chicas. ── */
+  .pain-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    max-width:480px;
+    margin:0 auto 22px;
+  }
+  .pain-item{
     display:flex;
-    flex-direction:column;
     align-items:center;
+    text-align:left;
     gap:0;
-    margin-top:34px;
-  }
-  .scroll-hint svg{
-    width:20px;height:20px;
-    margin-top:-7px;
-    color:var(--muted);
-    animation:scroll-hint-bounce 1.6s ease-in-out infinite;
-  }
-  .scroll-hint svg:first-child{margin-top:0;}
-  .scroll-hint svg:nth-child(1){animation-delay:0s;opacity:0.35;}
-  .scroll-hint svg:nth-child(2){animation-delay:.15s;opacity:0.65;}
-  .scroll-hint svg:nth-child(3){animation-delay:.3s;opacity:1;}
-  @keyframes scroll-hint-bounce{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(5px);}
-  }
-
-  /* ── "Adquirí ahora": el elemento más magnético de la página ── */
-  .btn-buy{
-    position:relative;
-    overflow:hidden;
-    display:inline-flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    padding:clamp(15px,3.6vw,20px) clamp(20px,5.5vw,36px);
-    border-radius:999px;
-    background:linear-gradient(135deg, #00e676 0%, #00b050 55%, #009457 100%);
-    color:#fff;
-    font-size:clamp(16px,4vw,19px);
-    font-weight:900;
-    letter-spacing:-0.015em;
-    border:none;
-    cursor:pointer;
-    animation:btn-buy-pulse 2.8s ease-in-out infinite;
-    transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
-  }
-  .btn-buy:hover{transform:translateY(-4px) scale(1.035);}
-  /* Línea decorativa debajo del texto del botón — mismo acento que el título. */
-  .btn-buy-underline{
-    display:block;
-    width:52px;
-    height:3px;
-    border-radius:2px;
-    background:linear-gradient(90deg, var(--accent), #fff);
-  }
-  .btn-buy::after{
-    content:"";
-    position:absolute;
-    top:0; left:-60%;
-    width:35%; height:100%;
-    background:linear-gradient(115deg, transparent, rgb(255 255 255 / 0.45), transparent);
-    transform:skewX(-20deg);
-    animation:btn-buy-shine 3.4s ease-in-out infinite;
-    pointer-events:none;
-  }
-  @keyframes btn-buy-pulse{
-    0%,100%{
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.2),
-        0 16px 38px rgb(0 176 80 / 0.45),
-        0 0 26px rgb(0 229 255 / 0.12);
-    }
-    50%{
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.2),
-        0 24px 56px rgb(0 176 80 / 0.65),
-        0 0 60px rgb(0 229 255 / 0.32);
-    }
-  }
-  @keyframes btn-buy-shine{
-    0%{left:-60%;}
-    40%{left:130%;}
-    100%{left:130%;}
-  }
-
-  /* ── Panel de métodos de pago: SIN USO actualmente — el HTML que lo
-     instancia (#payment-options, más abajo cerca de "Adquirí ahora") está
-     comentado, así que estas reglas no aplican a nada. Se dejan para que,
-     si se reactiva ese HTML, el panel recupere su estilo tal cual estaba. ── */
-  .payment-options{
-    width:100%;
-    max-width:380px;
-    display:flex;
-    justify-content:center;
-    max-height:0;
-    opacity:0;
-    overflow:hidden;
-    pointer-events:none;
-    transform:translateY(-6px);
-    transition:max-height .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1), margin-top .45s cubic-bezier(.22,1,.36,1);
-  }
-  .payment-options.open{
-    max-height:280px;
-    opacity:1;
-    pointer-events:auto;
-    transform:translateY(0);
-    margin-top:24px;
-  }
-  .payment-options-card{
-    width:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:14px;
-    background:var(--bg-alt);
+    padding:7px 10px;
+    border-radius:8px;
     border:1px solid var(--border);
-    border-radius:20px;
-    padding:22px;
-    box-shadow:0 24px 60px -24px rgb(0 0 0 / 0.55);
+    border-left:3px solid var(--red-vivid);
+    background:rgb(255 255 255 / 0.02);
   }
-  .payment-options-label{
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--muted);
+  .pain-text{font-size:0.68rem;font-weight:700;line-height:1.25;color:var(--text);}
+
+  /* ── La solución ────────────────────────────────────────── */
+  #solucion .head{margin-bottom:16px;}
+  #solucion{
+    padding:28px 24px 48px;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 35%, rgb(0 229 255 / 0.09), transparent 75%),
+      var(--bg);
   }
-  .payment-methods{
-    width:100%;
+  @media (max-width:640px){#solucion{padding:20px 20px 36px;}}
+  .flow-row{
     display:flex;
-    flex-wrap:wrap;
-    gap:14px;
-    justify-content:center;
-    align-items:stretch;
-  }
-  .btn-pay{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    flex:1 1 auto;
-    padding:18px 32px;
-    border-radius:14px;
-    background:linear-gradient(135deg, #00e676 0%, #00b050 100%);
-    color:#fff;
-    font-size:17px;
-    font-weight:800;
-    letter-spacing:-0.01em;
-    border:none;
-    cursor:pointer;
-    box-shadow:0 12px 32px rgb(0 176 80 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.2);
-    transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
-  }
-  .btn-pay:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgb(0 176 80 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.2);}
-  .payment-options-trust{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0.01em;}
-  .payment-soon{
-    display:flex;
-    flex-direction:column;
     align-items:center;
     justify-content:center;
     gap:5px;
-    padding:14px 30px;
-    border-radius:999px;
-    border:2px solid var(--border);
-    background:rgb(255 255 255 / 0.02);
-    opacity:0.55;
-    cursor:not-allowed;
-    user-select:none;
+    flex-wrap:wrap;
+    max-width:560px;
+    margin:0 auto 24px;
   }
-  /* Placeholder de USDT: estructura lista, oculta hasta que esté disponible.
-     El display:flex de arriba gana sobre el [hidden] del navegador si no se
-     fuerza explícito acá — sacar esta regla el día que se habilite (y volver
-     a poner .btn-pay en flex:0 1 auto para que compartan la fila). */
-  .payment-soon[hidden]{display:none;}
-  .payment-soon-icon{font-size:19px;line-height:1;}
-  .payment-soon-label{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-0.01em;}
-  .payment-soon-tag{
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:0.03em;
-    text-transform:uppercase;
-    color:var(--muted);
+  .flow-step{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    padding:8px 10px;
+    border-radius:11px;
+    border:1px solid var(--border);
+    background:rgb(255 255 255 / 0.02);
+    min-width:64px;
+  }
+  .flow-icon{font-size:15px;line-height:1;}
+  .flow-label{font-size:0.6rem;font-weight:800;letter-spacing:0.02em;text-transform:uppercase;color:var(--text);}
+  .flow-arrow{font-size:13px;color:var(--accent);flex-shrink:0;}
+  @media (max-width:480px){
+    .flow-row{gap:4px;}
+    .flow-step{padding:6px 6px;min-width:52px;}
+    .flow-icon{font-size:13px;}
+    .flow-label{font-size:0.52rem;}
+    .flow-arrow{font-size:11px;}
   }
 
-  /* ── Mockup de EscalApp ─────────────────────────────────── */
-  #mockup-showcase{
-    padding:20px 24px 60px;
-    background:
-      radial-gradient(ellipse 55% 45% at 50% 12%, rgb(0 229 255 / 0.10), transparent 65%),
-      linear-gradient(180deg, #090b12 0%, #0c0e16 45%, var(--bg) 100%);
-  }
   .phone-mockup-wrap{
     position:relative;
-    max-width:340px;
+    max-width:300px;
     margin:0 auto;
-    padding:64px 44px;
+    padding:20px;
   }
   .phone-frame{
     position:relative;
@@ -701,245 +616,119 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
   }
   .mock-bottom-nav span{font-size:14px;opacity:0.7;}
 
-  .float-icon{
-    position:absolute;
-    z-index:1;
-    width:56px;height:56px;
-    border-radius:16px;
-    display:flex;align-items:center;justify-content:center;
-    font-size:26px;
-    background:rgb(255 255 255 / 0.04);
-    border:1px solid var(--border);
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-    box-shadow:0 14px 30px -10px rgba(0,0,0,0.55);
-    animation:float-bob 5s ease-in-out infinite;
-  }
-  .fi-1{top:2%;left:0;animation-delay:0s;}
-  .fi-2{top:16%;right:0;animation-delay:.8s;}
-  .fi-3{bottom:30%;left:-4%;animation-delay:1.6s;}
-  .fi-4{bottom:10%;right:-2%;animation-delay:2.4s;}
-  .fi-5{top:46%;left:-8%;animation-delay:3.2s;}
-  @keyframes float-bob{
-    0%,100%{transform:translateY(0);}
-    50%{transform:translateY(-14px);}
-  }
-  @media (max-width:640px){
-    .phone-mockup-wrap{padding:48px 24px;max-width:280px;}
-    .float-icon{width:44px;height:44px;font-size:20px;border-radius:13px;}
+  .solucion-copy{
+    max-width:440px;
+    margin:24px auto 0;
+    text-align:center;
+    color:var(--muted);
+    font-weight:500;
+    font-size:0.92rem;
+    line-height:1.55;
   }
 
-  /* ── Ticker de ejemplos del Asistente IA ────────────────── */
-  .ai-ticker{
-    position:relative;
-    z-index:2;
-    max-width:600px;
-    margin:8px auto 0;
-    overflow:hidden;
-    border-radius:14px;
-    border:1px solid rgb(0 229 255 / 0.28);
-    background:linear-gradient(120deg, rgb(0 229 255 / 0.14), rgb(9 11 18 / 0.95));
-    padding:14px 0;
-  }
-  .ai-ticker::before,.ai-ticker::after{
-    content:'';
-    position:absolute;top:0;bottom:0;width:36px;z-index:2;pointer-events:none;
-  }
-  .ai-ticker::before{left:0;background:linear-gradient(90deg, rgb(9 11 18 / 0.95), transparent);}
-  .ai-ticker::after{right:0;background:linear-gradient(270deg, rgb(9 11 18 / 0.95), transparent);}
-  .ai-ticker-track{
-    display:flex;
-    gap:40px;
-    width:max-content;
-    animation:ticker-scroll 42s linear infinite;
-  }
-  .ai-ticker-item{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    color:#fff;
-    font-size:13px;
-    font-weight:600;
-    white-space:nowrap;
-  }
-  .ai-ticker-item .ti-icon{font-size:14px;}
-  @keyframes ticker-scroll{
-    0%{transform:translateX(0);}
-    100%{transform:translateX(-50%);}
-  }
-
-  /* ── Badges debajo del mockup ───────────────────────────── */
-  .badges-row{
-    position:relative;
-    z-index:2;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:14px;
-    max-width:700px;
-    margin:16px auto 0;
-  }
-  .badge-pill{
+  /* ── Resultado + confianza ──────────────────────────────── */
+  /* ── Bloque de confianza: un solo dato, centrado. ── */
+  .proof-stat{
     display:flex;
     flex-direction:column;
     align-items:center;
-    gap:4px;
-    padding:14px 26px;
-    border-radius:999px;
-    text-align:center;
-    max-width:620px;
+    gap:6px;
   }
-  .badge-pill.badge-green{
-    background:var(--green);
-    color:#fff;
-    box-shadow:0 10px 28px rgb(0 201 122 / 0.35);
+  .proof-number{
+    font-size:clamp(1.6rem, 5vw, 2.3rem);
+    font-weight:900;
+    letter-spacing:-0.02em;
+    background:linear-gradient(135deg, var(--accent), var(--green));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
   }
-  .badge-pill-title{
-    font-size:17px;
-    font-weight:800;
-    letter-spacing:-0.01em;
-    line-height:1.25;
-  }
-  .badge-pill-sub{
-    font-size:13px;
+  .proof-label{
+    font-size:0.85rem;
+    color:var(--muted);
     font-weight:600;
-    letter-spacing:-0.005em;
-    line-height:1.35;
-    opacity:0.9;
-  }
-  @media (max-width:640px){
-    .ai-ticker-item{font-size:12px;}
-    .badge-pill{padding:16px 22px;max-width:none;gap:3px;}
-    .badge-pill-title{font-size:14.5px;}
-    .badge-pill-sub{font-size:11.5px;}
+    line-height:1.4;
+    max-width:200px;
+    text-align:center;
   }
 
-  /* ── Cómo funciona ──────────────────────────────────────── */
-  #como-funciona{padding:40px 24px;}
-  @media (max-width:640px){#como-funciona{padding:32px 20px;}}
-  #como-funciona .head{text-align:center;max-width:600px;margin:0 auto 18px;}
-  #como-funciona h2{font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:800;letter-spacing:-0.02em;}
-  .steps-row{
+  /* ── Qué incluye ────────────────────────────────────────── */
+  .incluye-grid{
     display:flex;
-    align-items:center;
+    flex-wrap:wrap;
     justify-content:center;
-    gap:8px;
-    max-width:900px;
+    gap:12px;
+    max-width:700px;
     margin:0 auto;
   }
-  @media (max-width:720px){
-    .steps-row{justify-content:flex-start;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
-  }
-  .step-mini{
+  .incluye-item{
+    width:118px;
     display:flex;
+    flex-direction:column;
     align-items:center;
     gap:8px;
-    padding:9px 14px;
-    border-radius:12px;
+    padding:16px 10px;
+    border-radius:14px;
     border:1px solid var(--border);
     background:rgb(255 255 255 / 0.02);
-    flex:1;
-    min-width:154px;
-    flex-shrink:0;
-    transition:border-color .3s ease;
+    text-align:center;
   }
-  .step-mini:hover{border-color:rgb(0 229 255 / 0.3);}
-  .step-mini-num{
-    width:23px;height:23px;
-    border-radius:50%;
-    background:var(--accent);
-    color:#06070b;
-    font-weight:900;
-    font-size:11.5px;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
-    box-shadow:0 0 12px rgb(0 229 255 / 0.5);
-  }
-  .step-mini-text{font-size:0.76rem;font-weight:700;letter-spacing:-0.005em;line-height:1.28;}
-  .step-arrow{font-size:16px;color:var(--accent);flex-shrink:0;}
-
-  /* ── Features (grid completo) ──────────────────────────── */
-  #caracteristicas .head{text-align:center;max-width:620px;margin:0 auto 32px;}
-  #caracteristicas h2{font-size:clamp(1.4rem,2.8vw,1.9rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:10px;}
-  #caracteristicas .head p{color:var(--muted);font-size:0.95rem;line-height:1.5;font-weight:500;}
-
-  .features-full{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    align-items:start;
-    gap:16px;
-  }
-  @media (max-width:720px){.features-full{grid-template-columns:1fr;}}
-  .feature-card{
-    padding:20px 20px;
-    border-radius:16px;
-    border:1px solid var(--border);
-    background:rgb(255 255 255 / 0.02);
-    display:flex;
-    gap:14px;
-    align-items:flex-start;
-    transition:transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease;
-  }
-  .feature-card:hover{transform:translateY(-4px);border-color:rgb(0 201 122 / 0.3);}
-  .feature-icon{
+  .incluye-icon{
     width:38px;height:38px;
     border-radius:11px;
     display:flex;align-items:center;justify-content:center;
     font-size:18px;
     background:linear-gradient(135deg, rgb(0 229 255 / 0.14), rgb(0 201 122 / 0.14));
-    flex-shrink:0;
   }
-  .feature-card h3{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:1.05rem;font-weight:800;margin-bottom:6px;letter-spacing:-0.01em;}
-  .feature-divider{width:30px;height:3px;background:var(--accent);border-radius:2px;margin:0 0 9px;box-shadow:0 0 10px rgb(0 229 255 / 0.5);}
-  .feature-card p{color:var(--muted);font-size:0.86rem;line-height:1.48;font-weight:500;}
-  .feature-card p strong{color:var(--accent);font-weight:800;}
-  .ia-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    padding:3px 10px;
-    border-radius:999px;
-    background:rgb(0 229 255 / 0.14);
-    border:1px solid rgb(0 229 255 / 0.45);
-    color:var(--accent);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:0.02em;
-  }
+  .incluye-label{font-size:0.78rem;font-weight:800;color:var(--text);letter-spacing:-0.005em;}
 
-  /* ── Precio (en el hero, antes del botón de compra) — comparativo,
-     tachado y final en la misma línea ── */
-  .hero-price{
+  /* ── FAQ ────────────────────────────────────────────────── */
+  .faq-list{
+    max-width:640px;
+    margin:0 auto;
     display:flex;
-    flex-direction:row;
-    flex-wrap:wrap;
-    align-items:baseline;
-    justify-content:center;
-    gap:14px;
-    margin-bottom:24px;
+    flex-direction:column;
+    gap:12px;
   }
-  .price-old{
-    font-size:clamp(1.4rem, 3.6vw, 1.9rem);
-    font-weight:800;
-    color:#ff4d6a;
-    text-decoration:line-through;
-    text-decoration-thickness:2px;
+  .faq-item{
+    padding:18px 20px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:rgb(255 255 255 / 0.02);
   }
-  .price-value{
-    font-size:3.6rem;
-    font-weight:900;
-    letter-spacing:-0.02em;
-    color:#00e676;
-    text-shadow:
-      0 0 8px rgb(0 230 118 / 0.9),
-      0 0 20px rgb(0 230 118 / 0.6),
-      0 0 44px rgb(0 230 118 / 0.5),
-      0 0 80px rgb(0 230 118 / 0.35);
+  .faq-q{font-size:0.95rem;font-weight:800;color:#fff;margin-bottom:6px;}
+  .faq-a{font-size:0.88rem;color:var(--muted);font-weight:500;line-height:1.5;}
+
+  /* ── Precio + CTA final ─────────────────────────────────── */
+  #precio-final{text-align:center;padding:56px 24px;}
+  @media (max-width:640px){#precio-final{padding:40px 20px;}}
+  .precio-final-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:22px;}
+  .precio-final-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-width:320px;
+    margin:0 auto 26px;
+    text-align:left;
   }
-  /* ── CTA final ──────────────────────────────────────────── */
-  #cta-final{text-align:center;padding:64px 24px;}
-  .cta-final-title{font-size:clamp(1.6rem,3.2vw,2.2rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;}
-  .cta-final-sub{color:var(--muted);font-size:1.02rem;margin:0 auto 28px;font-weight:500;max-width:480px;}
+  .precio-final-list li{
+    font-size:0.88rem;
+    color:var(--muted);
+    font-weight:600;
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    line-height:1.4;
+  }
+  .precio-final-list li::before{content:"✓";color:var(--green);font-weight:900;flex-shrink:0;}
+  .precio-final-note{
+    margin:18px auto 0;
+    font-size:0.82rem;
+    color:var(--muted);
+    max-width:360px;
+    line-height:1.55;
+  }
 
   /* ── Footer ─────────────────────────────────────────────── */
   footer{
@@ -969,8 +758,8 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
 <body>
 
   <!-- Ícono de WhatsApp definido una sola vez y reutilizado con <use>
-       (navbar "Contacto" + botón "Consultanos por WhatsApp" del hero)
-       para no duplicar el path completo del glifo en dos lugares. -->
+       (navbar "Contacto" + botón grande del FAQ + link chico del hero)
+       para no duplicar el path completo del glifo en varios lugares. -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="wa-icon" viewBox="0 0 24 24">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.012 21.784h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.211c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.51 3.488A11.815 11.815 0 0 0 12.011 0C5.495 0 .188 5.309.185 11.836c0 2.086.545 4.122 1.58 5.92L.057 24l6.304-1.654a11.86 11.86 0 0 0 5.647 1.438h.005c6.517 0 11.824-5.309 11.827-11.837a11.774 11.774 0 0 0-3.33-8.459"/>
@@ -990,77 +779,62 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     </div>
   </nav>
 
+  <!-- 1) HERO — título y el precio/CTA centrado en el espacio que
+       queda, todo visible sin scroll. ───────────────────────────────── -->
   <section id="producto-hero">
-    <div class="story-hero reveal in-view">
-      <h1 class="story-hook">Llevé mi negocio de compra y venta<br>a facturar +$50.000 USD mensuales</h1>
-      <p class="story-lead">Antes tenía todo dando vueltas:<br><span class="story-pain">notas sueltas, chats con clientes, calculadora</span>.</p>
-      <p class="story-tight">Me llevó a armar <span class="story-solution">el sistema que me ayudó a cambiarlo todo</span>.</p>
-      <p class="story-underline-white">Hoy acomodo todos mis números en 10 minutos.</p>
-      <p class="story-word-green">Stock automático, ganancias reales, reportes.</p>
-      <p class="story-solution">Un asistente IA, bloc de notas, gastos automatizados.</p>
-      <p class="story-emphasis">Ahora está <span class="story-word-green">disponible</span> para que crezcas tu negocio con más facilidad y <span class="story-word-green">libertad</span>.</p>
-    </div>
+    <h1 class="hero-title reveal in-view">El control total de tu negocio</h1>
+    <p class="hero-sub reveal in-view reveal-delay-1">Ventas, stock, caja y ganancias<br><span class="hero-sub-accent">Simple</span>, sin planillas, sin quilombo.<br><span class="hero-sub-ai">Con automatizaciones de IA</span></p>
+
     <div class="btn-buy-wrap reveal in-view reveal-delay-2" id="comprar">
       <div class="hero-price">
         <span class="price-value">$59.550</span>
         <span class="price-old">$99.000</span>
       </div>
-      <a href="#" class="btn-buy js-buy-btn" id="btn-adquirir" role="button">
-        <span class="js-buy-label" id="btn-adquirir-label">Adquirí hoy</span>
+      <a href="#" class="btn-buy js-buy-btn" role="button">
+        <span class="js-buy-label">QUIERO ESCALAPP</span>
         <span class="btn-buy-underline" aria-hidden="true"></span>
       </a>
-      <span class="btn-buy-note" style="margin-top:16px;">Incluye video guía de uso (15 min)</span>
-      <span class="btn-buy-note" style="margin-top:8px;text-align:center;">No necesitás ser un crack de las computadoras<br>La usás desde el celu</span>
-      <span class="btn-buy-note js-buy-error" id="btn-adquirir-error" style="color:#ff4d6a;display:none;margin-top:6px;"></span>
-
-      <a href="https://wa.me/5491131953545" class="btn-whatsapp" target="_blank" rel="noopener" id="btn-whatsapp">
-        <span class="btn-whatsapp-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>
-        </span>
-        <span>Consultanos por WhatsApp</span>
-      </a>
-
-      <div class="scroll-hint reveal in-view" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-
-      <!-- Panel de métodos de pago: comentado a propósito. "Adquirí ahora"
-           ahora dispara directo la lógica de MercadoPago (ver JS más abajo)
-           en vez de desplegar este panel — se deja acá completo, USDT
-           incluido, por si en el futuro se vuelve a necesitar elegir método
-           de pago (ej. al sumar USDT).
-      <div class="payment-options" id="payment-options">
-        <div class="payment-options-card">
-          <span class="payment-options-label">Elegí tu método de pago</span>
-          <div class="payment-methods">
-            <a href="#" class="btn-pay" id="btn-mercadopago">
-              <span id="btn-mercadopago-label">💳 Pagar con MercadoPago</span>
-            </a>
-            <div class="payment-soon" aria-disabled="true" title="Disponible pronto" hidden>
-              <span class="payment-soon-icon">₿</span>
-              <span class="payment-soon-label">Pagar con USDT</span>
-              <span class="payment-soon-tag">Disponible pronto</span>
-            </div>
-          </div>
-          <span class="payment-options-trust">🔒 Pago 100% seguro, procesado por MercadoPago</span>
-          <span class="btn-buy-note" id="btn-mercadopago-error" style="color:#ff4d6a;display:none;"></span>
-        </div>
-      </div>
-      -->
+      <span class="btn-buy-note" style="margin-top:16px;">Acceso inmediato · Pago seguro · Guía + soporte</span>
+      <span class="btn-buy-note js-buy-error" style="color:#ff4d6a;display:none;margin-top:6px;"></span>
+      <a href="https://wa.me/5491131953545" target="_blank" rel="noopener" class="hero-wa-link">¿Dudas? Escribinos por WhatsApp</a>
     </div>
   </section>
 
-  <section id="mockup-showcase">
+  <!-- 3) LA SOLUCIÓN — el mockup real de la app + CTA #2. ──────────── -->
+  <section id="solucion">
     <div class="wrap">
-      <div class="phone-mockup-wrap reveal">
-        <span class="float-icon fi-1" aria-hidden="true">🤖</span>
-        <span class="float-icon fi-2" aria-hidden="true">📝</span>
-        <span class="float-icon fi-3" aria-hidden="true">📦</span>
-        <span class="float-icon fi-4" aria-hidden="true">💰</span>
-        <span class="float-icon fi-5" aria-hidden="true">📊</span>
+      <div class="head reveal">
+        <h2>Un solo lugar para<br><span class="text-green-accent">vender, controlar y crecer</span></h2>
+      </div>
 
+      <div class="flow-row reveal reveal-delay-1">
+        <div class="flow-step">
+          <span class="flow-icon" aria-hidden="true">🤖</span>
+          <span class="flow-label">IA</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-icon" aria-hidden="true">🛒</span>
+          <span class="flow-label">Ventas</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-icon" aria-hidden="true">📦</span>
+          <span class="flow-label">Stock</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-icon" aria-hidden="true">💰</span>
+          <span class="flow-label">Caja</span>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">→</span>
+        <div class="flow-step">
+          <span class="flow-icon" aria-hidden="true">📈</span>
+          <span class="flow-label">Ganancias</span>
+        </div>
+      </div>
+
+      <div class="phone-mockup-wrap reveal reveal-delay-2">
         <div class="phone-frame">
           <div class="phone-notch"></div>
           <div class="phone-screen">
@@ -1108,163 +882,149 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
         </div>
       </div>
 
-      <div class="ai-ticker reveal reveal-delay-1">
-        <div class="ai-ticker-track">
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Vendí 3 televisores a Marcos → registrado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Compré 50 pantalones a $12 → stock actualizado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Compré 10 auriculares a $8 → stock actualizado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Lucas me saldó su deuda de $300 → cobrado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Vendí 2 notebooks a $800 → registrado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Compré 30 remeras a $5 → stock actualizado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Sofía me debe $150 → deudor agregado ✓</span>
-          <span class="ai-ticker-item"><span class="ti-icon">🤖</span>Vendí 5 celulares a Pedro → registrado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Vendí 3 televisores a Marcos → registrado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Compré 50 pantalones a $12 → stock actualizado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Compré 10 auriculares a $8 → stock actualizado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Lucas me saldó su deuda de $300 → cobrado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Vendí 2 notebooks a $800 → registrado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Compré 30 remeras a $5 → stock actualizado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Sofía me debe $150 → deudor agregado ✓</span>
-          <span class="ai-ticker-item" aria-hidden="true"><span class="ti-icon">🤖</span>Vendí 5 celulares a Pedro → registrado ✓</span>
-        </div>
-      </div>
+      <p class="solucion-copy reveal reveal-delay-3">Registrás cada movimiento y EscalApp actualiza todo solo: stock, caja y ganancias, en tiempo real.</p>
 
-      <div class="badges-row">
-        <div class="badge-pill badge-green reveal reveal-delay-2">
-          <span class="badge-pill-title">📱 Disponible como App</span>
-          <span class="badge-pill-sub">Dejá la excusa de no usar un sistema porque no tenés computadora</span>
+      <div class="section-cta reveal">
+        <a href="#" class="btn-buy js-buy-btn" role="button">
+          <span class="js-buy-label">QUIERO ESCALAPP</span>
+          <span class="btn-buy-underline" aria-hidden="true"></span>
+        </a>
+        <p class="btn-buy-note js-buy-error" style="color:#ff4d6a;display:none;margin-top:10px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2) EL PROBLEMA — breve y visual (contenido sin tocar). ────────── -->
+  <section id="problema" class="section-pad">
+    <div class="wrap">
+      <div class="pain-grid">
+        <div class="pain-item reveal">
+          <span class="pain-text">No sabés cuánto ganás realmente</span>
+        </div>
+        <div class="pain-item reveal reveal-delay-1">
+          <span class="pain-text">Perdés el control del stock</span>
+        </div>
+        <div class="pain-item reveal reveal-delay-2">
+          <span class="pain-text">Tu información está desordenada</span>
+        </div>
+        <div class="pain-item reveal reveal-delay-3">
+          <span class="pain-text">No sabés cómo va tu negocio</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="como-funciona" class="section-pad">
+  <!-- 4) RESULTADO + CONFIANZA — dos datos reales, sin inventar nada. ── -->
+  <section id="confianza" class="section-pad">
+    <div class="wrap">
+      <div class="proof-stat reveal">
+        <span class="proof-number">+50 negocios</span>
+        <span class="proof-label">ya crecen con EscalApp</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) QUÉ INCLUYE — simple, sin párrafos largos. ─────────────────── -->
+  <section id="incluye" class="section-pad">
     <div class="wrap">
       <div class="head reveal">
-        <h2>¿Cómo funciona?</h2>
+        <h2>Qué incluye</h2>
       </div>
-      <div class="steps-row reveal">
-        <div class="step-mini">
-          <span class="step-mini-num">1</span>
-          <span class="step-mini-text">Adquirís EscalApp</span>
+      <div class="incluye-grid">
+        <div class="incluye-item reveal">
+          <span class="incluye-icon" aria-hidden="true">🛒</span>
+          <span class="incluye-label">Ventas</span>
         </div>
-        <span class="step-arrow">→</span>
-        <div class="step-mini">
-          <span class="step-mini-num">2</span>
-          <span class="step-mini-text">Creás tu cuenta 100% única y segura</span>
+        <div class="incluye-item reveal reveal-delay-1">
+          <span class="incluye-icon" aria-hidden="true">📦</span>
+          <span class="incluye-label">Stock</span>
         </div>
-        <span class="step-arrow">→</span>
-        <div class="step-mini">
-          <span class="step-mini-num">3</span>
-          <span class="step-mini-text">Acomodás la estructura de tu negocio en la app</span>
+        <div class="incluye-item reveal reveal-delay-2">
+          <span class="incluye-icon" aria-hidden="true">💰</span>
+          <span class="incluye-label">Caja</span>
         </div>
-        <span class="step-arrow">→</span>
-        <div class="step-mini">
-          <span class="step-mini-num">4</span>
-          <span class="step-mini-text">Tu negocio tiene la fluidez que necesita</span>
+        <div class="incluye-item reveal reveal-delay-3">
+          <span class="incluye-icon" aria-hidden="true">📈</span>
+          <span class="incluye-label">Ganancias</span>
+        </div>
+        <div class="incluye-item reveal">
+          <span class="incluye-icon" aria-hidden="true">🔁</span>
+          <span class="incluye-label">Gastos</span>
+        </div>
+        <div class="incluye-item reveal reveal-delay-1">
+          <span class="incluye-icon" aria-hidden="true">📑</span>
+          <span class="incluye-label">Reportes</span>
+        </div>
+        <div class="incluye-item reveal reveal-delay-2">
+          <span class="incluye-icon" aria-hidden="true">🤖</span>
+          <span class="incluye-label">IA</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="caracteristicas" class="section-pad">
+  <!-- 6) FAQ — solo lo que saca dudas antes de comprar. ─────────────── -->
+  <section id="faq" class="section-pad">
     <div class="wrap">
       <div class="head reveal">
-        <h2>Todo, en un solo lugar</h2>
-        <p>Cada función pensada para que dejes de improvisar y empieces a escalar.</p>
+        <h2>Preguntas frecuentes</h2>
       </div>
-      <div class="features-full">
-        <div class="feature-card reveal">
-          <div class="feature-icon"><img src="icon-192x192.png" alt="EscalApp" style="width:30px;height:30px;border-radius:8px;object-fit:cover;" /></div>
-          <div>
-            <h3>App para celular</h3>
-            <div class="feature-divider"></div>
-            <p>Instalala en segundos. Tu negocio siempre en el bolsillo.</p>
-          </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <p class="faq-q">¿Qué recibo al comprar?</p>
+          <p class="faq-a">Acceso completo a EscalApp: tu código llega por email y con eso creás tu cuenta.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon">📝</div>
-          <div>
-            <h3>Notas rápidas <span class="ia-badge">⚡ IA</span></h3>
-            <div class="feature-divider"></div>
-            <p>Anotá tus movimientos durante el día. Con un botón, se lo mandás a tu asistente IA y él ordena todo.</p>
-          </div>
+        <div class="faq-item reveal reveal-delay-1">
+          <p class="faq-q">¿Cuándo tengo acceso?</p>
+          <p class="faq-a">Apenas se acredita el pago. El código llega por email, normalmente en minutos.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon">🤖</div>
-          <div>
-            <h3>Asistente IA <span class="ia-badge">⚡ IA</span></h3>
-            <div class="feature-divider"></div>
-            <p>Tu asistente IA entiende tu negocio como es: le contás tus ventas, cobros, compras o gastos, y él solo actualiza stock, caja, clientes y reportes — en orden. Sin formularios, sin trabas, vos enfocado en crecer.</p>
-          </div>
+        <div class="faq-item reveal reveal-delay-2">
+          <p class="faq-q">¿Funciona desde el celular?</p>
+          <p class="faq-a">Sí, es una app que instalás en segundos. No necesitás computadora.</p>
         </div>
-        <div class="feature-card reveal reveal-delay-3">
-          <div class="feature-icon">🔁</div>
-          <div>
-            <h3>Gastos recurrentes <span class="ia-badge">⚡ IA</span></h3>
-            <div class="feature-divider"></div>
-            <p>Cargá una sola vez los gastos fijos de tu negocio. Elegí fecha de inicio y vencimiento, y todos los meses lo vas a tener bien claro.</p>
-          </div>
+        <div class="faq-item reveal reveal-delay-3">
+          <p class="faq-q">¿Necesito conocimientos de administración?</p>
+          <p class="faq-a">No. La IA te ordena todo — vos solo contale qué vendiste, compraste o gastaste.</p>
         </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">📊</div>
-          <div>
-            <h3>Dashboard en tiempo real</h3>
-            <div class="feature-divider"></div>
-            <p>Ganancia, stock, deudas y cobros — todo en un vistazo, sin calculadora.</p>
-          </div>
-        </div>
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon">📦</div>
-          <div>
-            <h3>Stock automático</h3>
-            <div class="feature-divider"></div>
-            <p>Cada venta o compra actualiza tu inventario solo.</p>
-          </div>
-        </div>
-        <div class="feature-card reveal reveal-delay-2">
-          <div class="feature-icon">💰</div>
-          <div>
-            <h3>Control de caja</h3>
-            <div class="feature-divider"></div>
-            <p>Dólares, USDT y pesos — los tres balances, siempre claros.</p>
-          </div>
-        </div>
-        <div class="feature-card reveal reveal-delay-3">
-          <div class="feature-icon">👥</div>
-          <div>
-            <h3>Clientes y proveedores</h3>
-            <div class="feature-divider"></div>
-            <p>Historial completo. Deudores y deudas, bajo control.</p>
-          </div>
-        </div>
-        <div class="feature-card reveal">
-          <div class="feature-icon">📑</div>
-          <div>
-            <h3>Reportes</h3>
-            <div class="feature-divider"></div>
-            <p>Cada mes se guarda un reporte real de tu negocio: facturación, ganancia, mejores clientes y más.</p>
-          </div>
-        </div>
-        <div class="feature-card reveal reveal-delay-1">
-          <div class="feature-icon">🧭</div>
-          <div>
-            <h3>Funciones que ayudan a tomar mejores decisiones</h3>
-            <div class="feature-divider"></div>
-            <p>Ver tus mejores clientes, los productos con más rotación, los productos que más ganancia dejan, y similares.</p>
-          </div>
+        <div class="faq-item reveal">
+          <p class="faq-q">¿Tengo soporte?</p>
+          <p class="faq-a">Sí, siempre.</p>
+          <a href="https://wa.me/5491131953545" target="_blank" rel="noopener" class="btn-whatsapp" id="btn-whatsapp">
+            <span class="btn-whatsapp-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-icon"/></svg>
+            </span>
+            <span>Consultanos por WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="cta-final">
-    <p class="cta-final-title reveal">Adquirí EscalApp hoy</p>
-    <p class="cta-final-sub reveal reveal-delay-1">Tené el orden que merece tu negocio</p>
-    <a href="#" class="btn btn-primary js-buy-btn reveal reveal-delay-2" role="button">
-      <span class="js-buy-label">Adquirí ahora — $59.550</span>
-    </a>
-    <p class="btn-buy-note js-buy-error" style="color:#ff4d6a;display:none;margin:14px auto 0;max-width:320px;"></p>
+  <!-- 7) PRECIO + CTA FINAL. ─────────────────────────────────────────── -->
+  <section id="precio-final">
+    <p class="precio-final-title reveal">Adquirí EscalApp hoy</p>
+
+    <ul class="precio-final-list reveal">
+      <li>Acceso completo</li>
+      <li>Guía de uso incluida</li>
+      <li>Pago seguro</li>
+    </ul>
+
+    <div class="hero-price reveal reveal-delay-1">
+      <span class="price-value">$59.550</span>
+      <span class="price-old">$99.000</span>
+    </div>
+
+    <div class="section-cta reveal reveal-delay-2">
+      <a href="#" class="btn-buy js-buy-btn" role="button">
+        <span class="js-buy-label">QUIERO ESCALAPP</span>
+        <span class="btn-buy-underline" aria-hidden="true"></span>
+      </a>
+      <span class="btn-buy-note" style="margin-top:12px;">Soporte</span>
+      <p class="btn-buy-note js-buy-error" style="color:#ff4d6a;display:none;margin-top:10px;"></p>
+    </div>
+
+    <p class="precio-final-note reveal reveal-delay-3">Pagás con tarjeta o efectivo (Pago Fácil, Rapipago), procesado por MercadoPago. Recibís tu código de acceso por email en minutos.</p>
   </section>
 
   <footer>
@@ -1331,13 +1091,15 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     }
   }
 
-  // ── Botones de compra ("Adquirí hoy" en el hero, "Adquirí ahora —
-  // $59.550" en el CTA final, y cualquier otro con clase .js-buy-btn):
+  // ── Botones de compra ("QUIERO ESCALAPP" en el hero, en la solución
+  // y en el precio final, y cualquier otro con clase .js-buy-btn):
   // todos van directo al checkout de MercadoPago, sin panel intermedio
   // de selección de método de pago (ver comentario HTML arriba de
   // #payment-options — es la misma lógica que antes vivía en el botón
   // "Pagar con MercadoPago" de ese panel). Se aplica a todos los botones
-  // que compartan la clase, cada uno con su propio label/estado de error. ──
+  // que compartan la clase, cada uno con su propio label/estado de error.
+  // Antes del fetch se dispara fbq('track','InitiateCheckout') — señal
+  // extra para Meta Ads, no reemplaza ni toca el PageView del <head>. ──
   var MP_API_URL = 'https://escalapp.dementesganadoras.com/api/mercadopago';
 
   document.querySelectorAll('.js-buy-btn').forEach(function(btn){
@@ -1348,6 +1110,8 @@ src="https://www.facebook.com/tr?id=1544011530862078&ev=PageView&noscript=1"
     btn.addEventListener('click', function(e){
       e.preventDefault();
       if (btn.getAttribute('aria-disabled') === 'true') return;
+
+      if (typeof fbq === 'function') fbq('track', 'InitiateCheckout');
 
       if (errorEl) errorEl.style.display = 'none';
       btn.setAttribute('aria-disabled', 'true');
